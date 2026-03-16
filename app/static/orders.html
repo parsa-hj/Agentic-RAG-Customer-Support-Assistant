@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orders | Customer Support Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="header">
+        <h1>Agentic Support Assistant</h1>
+        <div class="header-meta">
+          <span class="badge">FastAPI + Ollama</span>
+          <span id="ollama-status" class="status-chip status-checking"
+            >Ollama: checking...</span
+          >
+        </div>
+      </section>
+
+      <nav class="top-nav">
+        <a class="nav-link" href="/">Chat</a>
+        <a class="nav-link active" href="/orders">Orders</a>
+      </nav>
+
+      <section class="orders-page">
+        <div class="panel-title-row">
+          <h2>All Orders</h2>
+          <button id="refresh-orders" class="ghost-button" type="button">
+            Refresh
+          </button>
+        </div>
+
+        <div id="orders" class="orders-grid"></div>
+      </section>
+    </main>
+
+    <script src="/static/status.js" defer></script>
+    <script src="/static/orders.js" defer></script>
+  </body>
+</html>
