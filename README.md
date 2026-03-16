@@ -7,8 +7,10 @@ A minimal, production-structured single-agent customer support app using FastAPI
 - `POST /chat` API for user support queries
 - Single-agent orchestration with local Ollama model (`llama3` by default)
 - Two tools:
-  - `get_order_status(order_id)`
-  - `get_shipping_updates(order_id)`
+- Three tools:
+  - `get_order_status(order_id)` — returns `status`, `location`, and `eta` for an order.
+  - `get_shipping_updates(order_id)` — returns short shipping/delay messages for an order.
+  - `get_order_total(order_id)` — returns the total amount paid for an order (e.g. `$89.98`).
 - Fallback routing if model does not issue tool calls
 - Automatic retry without tool payload if current `llama3` tag does not support tools
 - Lightweight memory of last 5 messages
@@ -134,7 +136,6 @@ Content-Type: application/json
    - contains `delay` or `shipping` -> shipping updates tool
    - otherwise -> plain model response
 6. Assistant response is stored in memory.
-
 
 ## Screenshots
 
